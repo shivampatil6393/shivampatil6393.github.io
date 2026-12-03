@@ -1,0 +1,25 @@
+{
+  "name": "Shivam Raghunath Patil — Computer Science & Engineering Diploma Student",
+  "short_name": "Shivam Patil",
+  "description": "Second-year Computer Science and Engineering (Polytechnic) diploma student at MIT World Peace University, Pune. I build AI and software projects and compete in javelin throw at the state level.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "technology",
+    "portfolio",
+    "developer"
+  ],
+  "lang": "en",
+  "dir": "ltr"
+}

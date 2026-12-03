@@ -1,0 +1,10 @@
+<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="800" fill="#121212"/>
+  <rect x="30" y="30" width="540" height="740" rx="12" stroke="#C9A962" stroke-width="2" stroke-linecap="round" opacity="0.2"/>
+  <circle cx="300" cy="350" r="100" stroke="#C9A962" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M250 350 L250 500 M250 350 L350 350 M250 425 L350 425" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350 350 C390 350 390 425 350 425 C330 425 330 500 350 500" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="620" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#C9A962" font-weight="600">JAVELIN THROW</text>
+  <text x="300" y="660" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B6B6B">Training & Competition</text>
+  <text x="300" y="700" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6B6B6B">assets/images/athletics/javelin-1.webp</text>
+</svg>

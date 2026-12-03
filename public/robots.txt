@@ -1,0 +1,11 @@
+# Robots.txt for Shivam Raghunath Patil Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://shivampatil6393.github.io/sitemap.xml
+
+# Disallow private/admin paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/

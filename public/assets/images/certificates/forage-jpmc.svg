@@ -1,0 +1,10 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#121212"/>
+  <rect x="50" y="50" width="700" height="500" rx="12" stroke="#C9A962" stroke-width="2" stroke-linecap="round" opacity="0.2"/>
+  <circle cx="400" cy="250" r="80" stroke="#C9A962" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M340 250 L340 370 M340 250 L460 250 M340 310 L460 310" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 250 C500 250 500 310 460 310 C440 310 440 370 460 370" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="450" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#C9A962" font-weight="600">Forage Jpmc</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B6B6B">Forage Jpmc</text>
+  <text x="400" y="530" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6B6B6B">assets/images/certificates/forage-jpmc.webp</text>
+</svg>

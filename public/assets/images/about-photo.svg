@@ -1,0 +1,9 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#1A1A1A"/>
+  <rect x="250" y="150" width="300" height="300" rx="150" stroke="#C9A962" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M300 250 L300 400 M300 250 L420 250 M300 325 L420 325" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 250 C550 250 550 325 500 325 C470 325 470 400 500 400" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="480" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#6B6B6B" font-weight="500">PLACEHOLDER</text>
+  <text x="400" y="515" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B6B6B">Replace with about photo</text>
+  <text x="400" y="540" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6B6B6B">assets/images/about-photo.webp</text>
+</svg>
