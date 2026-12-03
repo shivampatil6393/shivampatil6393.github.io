@@ -1,0 +1,9 @@
+<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="800" fill="#1A1A1A"/>
+  <circle cx="300" cy="280" r="120" stroke="#C9A962" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M200 280 L200 460 M200 280 L340 280 M200 370 L340 370" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 280 C480 280 480 370 400 370 C360 370 360 460 400 460" stroke="#C9A962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="600" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#6B6B6B" font-weight="500">PLACEHOLDER</text>
+  <text x="300" y="640" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#6B6B6B">Replace with your portrait</text>
+  <text x="300" y="670" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6B6B6B">assets/images/portrait.webp</text>
+</svg>
