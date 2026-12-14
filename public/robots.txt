@@ -4,6 +4,7 @@ Allow: /
 
 # Sitemap
 Sitemap: https://shivampatil6393.github.io/sitemap.xml
+Sitemap: https://shivampatil6393.github.io/raghunex-ai/sitemap.xml
 
 # Disallow private/admin paths
 Disallow: /admin/
