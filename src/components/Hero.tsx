@@ -32,7 +32,7 @@ export const Hero = () => {
   return (
     <section ref={heroRef} id="home" className="glass-home" aria-labelledby="hero-title">
       <div className="glass-home-visual">
-        <iframe src="/portfolio-glass.html?v=2" title="Rotating 3D glass horse with Shivam Patil typography" loading="eager" />
+        <iframe src="/portfolio-glass.html?v=3" title="Rotating 3D glass horse with Shivam Patil typography" loading="eager" />
       </div>
       <div className="glass-home-content">
       <div className="hero-copy">

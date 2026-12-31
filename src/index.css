@@ -343,51 +343,7 @@
   }
 }
 
-/* Custom cursor styles */
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 9999px;
-  border-width: 2px;
-  border-color: var(--color-accent-gold);
-  pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: difference;
-  transition: transform 100ms ease-out;
-  transform: translate(-50%, -50%);
-}
-
-.custom-cursor-follower {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6rem;
-  height: 6rem;
-  border-radius: 9999px;
-  border-width: 1px;
-  border-color: color-mix(in srgb, var(--color-accent-gold) 30%, transparent);
-  pointer-events: none;
-  z-index: 9998;
-  transition: transform 300ms var(--ease-expo);
-  transform: translate(-50%, -50%);
-}
-
-.custom-cursor.hidden,
-.custom-cursor-follower.hidden {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0);
-}
-
-.custom-cursor.active {
-  width: 3rem;
-  height: 3rem;
-  border-color: color-mix(in srgb, var(--color-accent-gold) 50%, transparent);
-  background-color: color-mix(in srgb, var(--color-accent-gold) 10%, transparent);
-}
-
+/* Use the standard browser cursor. */
 /* Loading screen */
 .loading-screen {
   position: fixed;
