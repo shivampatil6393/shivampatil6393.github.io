@@ -11,7 +11,7 @@
 :root[data-theme=light]{--ground:#edecf2;--soft:#16151a;color-scheme:light}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--ground);color:var(--soft)}
 .qpc-glass-marquee{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:var(--ground);color:var(--soft);font-family:UnifrakturMaguntia,Georgia,serif;font-size:clamp(5rem,min(46vh,33vw),25rem);line-height:1;column-gap:.3em;user-select:none;transition:background-color .4s,color .4s}
-.qpc-glass-marquee>ul{margin:0;padding:1rem;list-style:none;text-align:center;font-size:clamp(3rem,12vw,10rem)}
+.qpc-glass-marquee>ul{margin:0;padding:1rem;list-style:none;text-align:center;font-size:clamp(1rem,11vw,9rem);white-space:nowrap;max-width:100%}
 .qpc-glass-marquee.is-ready>ul{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .qpc-glass-marquee__canvas{position:absolute;inset:0;width:100%;height:100%}
 .controls{position:absolute;z-index:2;right:1rem;top:1rem;display:flex;align-items:center;gap:.5rem}
@@ -348,6 +348,7 @@ function createGlassMarquee({
   vetro.add(mira.add(oggetto));
 
   let raf = 0;   // 0 = fermo
+  let radius = .75;
   let largo = 1; // ingombro in larghezza dell'oggetto, che è alto 1
 
   // ------------------------------------------------------------ testo
@@ -355,43 +356,34 @@ function createGlassMarquee({
   // una ripetizione: tutti i nomi, ognuno seguito dallo spazio
   function scrivi() {
     const dpr = renderer.getPixelRatio();
-    const corpo = parseFloat(css.fontSize);
-    const gap = parseFloat(css.columnGap) || 0;
-    const font = `${css.fontWeight} ${corpo}px ${css.fontFamily}`;
+    const w = Math.max(1, el.clientWidth);
+    const h = Math.max(1, el.clientHeight);
+    const label = names.join(' ');
     const c = carta.getContext('2d');
-
-    c.font = font;
-    const misure = names.map(name => c.measureText(name));
-    const w = misure.reduce((x, m) => x + m.width + gap, 0);
-    const su = Math.max(...misure.map(m => m.actualBoundingBoxAscent));
-    const giu = Math.max(...misure.map(m => m.actualBoundingBoxDescent));
-    const h = (su + giu) * 1.2; // margine: il bordo della texture resta vuoto
-
-    // liste lunghe: la texture si rimpicciolisce per stare nei limiti della GPU
+    const font = size => `${css.fontWeight} ${size}px ${css.fontFamily}`;
+    let size = Math.min(parseFloat(css.fontSize), h * .58);
+    c.font = font(size);
+    let m = c.measureText(label);
+    const boundWidth = Math.max(m.width, m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    size *= Math.min(1, w * .82 / Math.max(1, boundWidth), h * .58 / Math.max(1, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent));
     const max = Math.min(renderer.capabilities.maxTextureSize, 8192);
     const s = Math.min(dpr, max / w, max / h);
-    carta.width = Math.ceil(w * s);
-    carta.height = Math.ceil(h * s);
-
+    carta.width = Math.max(1, Math.ceil(w * s));
+    carta.height = Math.max(1, Math.ceil(h * s));
     c.scale(carta.width / w, carta.height / h);
-    c.font = font;
+    c.font = font(size);
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
     c.fillStyle = '#fff';
-    let x = gap / 2;
-    names.forEach((name, i) => {
-      c.fillText(name, x, h / 2 + (su - giu) / 2);
-      x += misure[i].width + gap;
-    });
-
-    // misure nuove, texture nuova: in WebGL2 la sua dimensione è fissa
+    m = c.measureText(label);
+    c.fillText(label, w / 2, h / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
     uniforms.uTesto.value?.dispose();
     const tex = new THREE.CanvasTexture(carta);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
     uniforms.uTesto.value = tex;
     uniforms.uTile.value.set(w * dpr, h * dpr);
-
-    // prima di partire, e da fermo, il primo nome sta al centro
-    if (!raf) uniforms.uScorri.value = (misure[0].width + gap) / 2 * dpr;
+    uniforms.uScorri.value = w * dpr / 2;
   }
 
   // ------------------------------------------------------------ misure e colori
@@ -420,7 +412,7 @@ function createGlassMarquee({
 
   // ------------------------------------------------------------ fotogramma
 
-  const punta = { x: 0, y: 0 };
+  
   let prima = 0;
   let giro = 0; // autorotazione accumulata, in gradi
 
@@ -440,8 +432,10 @@ function createGlassMarquee({
 
     // l'oggetto riempie l'86% dell'altezza, o della larghezza se non ci sta;
     // per ingrandirlo si avvicina la camera
-    const lato = Math.min(1, camera.aspect / largo) * 0.86 * Math.max(opts.scale, 0.05);
-    camera.position.z = 1 / lato / (2 * Math.tan(rad(camera.fov / 2)));
+    const halfY = rad(camera.fov / 2);
+    const halfX = Math.atan(Math.tan(halfY) * camera.aspect);
+    camera.position.z = radius / Math.sin(Math.min(halfX, halfY)) / .86;
+    const lato = Math.min(1, camera.aspect / largo) * .72;
     uniforms.uLato.value = lato * uniforms.uRis.value.y;
 
     const dietro = opts.textPosition === 'behind';
@@ -469,14 +463,11 @@ function createGlassMarquee({
     prima = ora;
 
     const tile = uniforms.uTile.value.x;
-    uniforms.uScorri.value = (uniforms.uScorri.value + opts.speed * renderer.getPixelRatio() * dt) % tile;
+    uniforms.uScorri.value = tile / 2;
 
     giro = (giro + opts.spin * dt) % 360;
 
-    const verso = 1 - Math.exp(-dt * 4); // stesso ritardo a 60 e a 120 Hz
-    const max = THREE.MathUtils.degToRad(opts.tilt);
-    mira.rotation.y += (punta.x * max - mira.rotation.y) * verso;
-    mira.rotation.x += (punta.y * max - mira.rotation.x) * verso;
+    // No pointer tracking: only the automatic model rotation remains.
 
     if (oggetto.children.length) uniforms.uVisibile.value = Math.min(1, uniforms.uVisibile.value + dt * 2);
     disegna();
@@ -504,10 +495,7 @@ function createGlassMarquee({
   new IntersectionObserver(([e]) => { visibile = e.isIntersecting; regia(); }).observe(el);
   rm.addEventListener('change', regia);
   document.addEventListener('visibilitychange', regia);
-  window.addEventListener('pointermove', e => {
-    punta.x = e.clientX / window.innerWidth * 2 - 1;
-    punta.y = e.clientY / window.innerHeight * 2 - 1;
-  });
+
 
   // da fermo nessuno ridisegna: ci pensa il cambio di tema
   const ridisegna = () => { if (!raf) disegna(); };
@@ -530,6 +518,7 @@ function createGlassMarquee({
     scene.scale.multiplyScalar(s);
     scene.traverse(o => { if (o.isMesh) o.material = matVetro; });
     oggetto.add(scene);
+    radius = Math.hypot(lato.x, lato.y, lato.z) * s / 2;
     largo = Math.hypot(lato.x, lato.z) * s; // la diagonale: ci sta anche girando
     misura();
     regia();
@@ -687,7 +676,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 Object.assign(window,{THREE,GLTFLoader});
 try {
- window.QPC.glassMarquee({source:'https://cdn.jsdelivr.net/gh/quartopianodesign/qpc-glass-marquee@main/src/modelli/cavallo.glb',rotation:{x:0,y:-25,z:8},scale:.91,spin:15,textPosition:'behind',refraction:.35,blur:.05,aberration:.4,zRadius:.5,speed:80,tilt:6});
+ window.QPC.glassMarquee({source:'https://cdn.jsdelivr.net/gh/quartopianodesign/qpc-glass-marquee@main/src/modelli/cavallo.glb',rotation:{x:0,y:-25,z:8},scale:.91,spin:15,textPosition:'behind',refraction:.35,blur:.05,aberration:.4,zRadius:.5,speed:0,tilt:0});
 } catch (error) { console.warn('Glass artwork unavailable; static typography remains.',error); document.querySelector('.qpc-glass-marquee')?.classList.remove('is-ready'); document.querySelector('.qpc-glass-marquee__canvas')?.remove(); }
 </script>
 </body></html>

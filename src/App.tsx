@@ -12,7 +12,6 @@ import { Process } from './components/Process';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { LoadingScreen } from './components/LoadingScreen';
-import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { useLenis } from './context/LenisContext';
 import './index.css';
@@ -52,7 +51,6 @@ function PortfolioContent() {
         <Contact />
       </main>
       <Footer />
-      <CustomCursor />
 
       <AnimatePresence mode="wait">
         {showLoading && (
