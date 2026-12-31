@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Download, GitFork, Link, Mail, MapPin, BookOpen, Layers } from 'lucide-react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from '../context/LenisContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { personalInfo, contact } from '../data/portfolio';
 import { useMagnetic } from '../hooks/useCustomCursor';
+import './GlassHome.css';
 
 export const Hero = () => {
   const lenis = useLenis();
@@ -16,15 +16,9 @@ export const Hero = () => {
 
   useEffect(() => {
     if (reducedMotion) return;
-    gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
       gsap.from('.hero-reveal', { y: 22, opacity: 0, stagger: 0.09, duration: 0.95, ease: 'expo.out', clearProps: 'opacity,transform' });
-      gsap.from('.hero-portrait', { opacity: 0, duration: 1.1, clearProps: 'opacity' });
-      const media = gsap.matchMedia();
-      media.add('(min-width: 1024px)', () => {
-        gsap.to('.hero-portrait img', { yPercent: 6, rotateY: 4, transformPerspective: 950, ease: 'none', scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: 0.7 } });
-      });
-      return () => media.revert();
+      gsap.from('.glass-home-visual', { opacity: 0, duration: 1.05, clearProps: 'opacity' });
     }, heroRef);
     return () => ctx.revert();
   }, [reducedMotion]);
@@ -36,18 +30,21 @@ export const Hero = () => {
   };
 
   return (
-    <section ref={heroRef} id="home" className="editorial-hero noise-overlay" aria-labelledby="hero-title">
-      <div className="hero-portrait">
-        <img src="/images/portrait.webp" alt={`${personalInfo.name.first} ${personalInfo.name.middle} ${personalInfo.name.last}`} width="1254" height="1254" fetchPriority="high" />
+    <section ref={heroRef} id="home" className="glass-home" aria-labelledby="hero-title">
+      <div className="glass-home-visual">
+        <iframe src="/portfolio-glass.html" title="Interactive 3D glass horse with Shivam Patil typography" loading="eager" />
       </div>
-      <div className="hero-spine" aria-hidden="true">Portfolio</div>
+      <div className="glass-home-content">
       <div className="hero-copy">
+        <div className="glass-home-intro">
         <p className="hero-kicker hero-reveal">{personalInfo.title}</p>
         <h1 id="hero-title" className="hero-reveal">
           <span>{personalInfo.name.first}</span>{' '}
           <span>{personalInfo.name.middle}</span>{' '}
           <span>{personalInfo.name.last}</span>
         </h1>
+        </div>
+        <div className="glass-home-details">
         <p className="hero-headline hero-reveal">{personalInfo.headline}</p>
         <p className="hero-roles hero-reveal">{personalInfo.subHeadline.replace(/\.$/, '').replaceAll('. ', ' / ')}</p>
         <div className="hero-actions hero-reveal">
@@ -59,6 +56,7 @@ export const Hero = () => {
           <a href={personalInfo.linkedin} aria-label="LinkedIn"><Link size={22} /></a>
           <a href={`mailto:${contact.email}`} aria-label="Email"><Mail size={22} /></a>
         </div>
+        </div>
       </div>
       <ul className="hero-facts" aria-label="Location and education">
         <li><MapPin size={17} /> Panvel, MH, India</li>
@@ -66,6 +64,7 @@ export const Hero = () => {
         <li><Layers size={17} /> Diploma · Second Year</li>
       </ul>
       <a href="#projects" onClick={explore} className="hero-explore" aria-label="Scroll to projects"><span><ArrowDown size={22} /></span>Scroll to explore</a>
+      </div>
     </section>
   );
 };
